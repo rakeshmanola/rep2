@@ -1,0 +1,20 @@
+[2025-08-10T03:45:05.203+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-10T03:45:05.219+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dag4.task4 scheduled__2025-08-10T03:44:00+00:00 [queued]>
+[2025-08-10T03:45:05.223+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dag4.task4 scheduled__2025-08-10T03:44:00+00:00 [queued]>
+[2025-08-10T03:45:05.223+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-08-10T03:45:05.234+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): task4> on 2025-08-10 03:44:00+00:00
+[2025-08-10T03:45:05.238+0000] {standard_task_runner.py:63} INFO - Started process 436 to run task
+[2025-08-10T03:45:05.241+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'dag4', 'task4', 'scheduled__2025-08-10T03:44:00+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/dag4/dag4.py', '--cfg-path', '/tmp/tmpax1y6q9l']
+[2025-08-10T03:45:05.242+0000] {standard_task_runner.py:91} INFO - Job 13: Subtask task4
+[2025-08-10T03:45:05.273+0000] {task_command.py:426} INFO - Running <TaskInstance: dag4.task4 scheduled__2025-08-10T03:44:00+00:00 [running]> on host b57d54876618
+[2025-08-10T03:45:05.450+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='dag4' AIRFLOW_CTX_TASK_ID='task4' AIRFLOW_CTX_EXECUTION_DATE='2025-08-10T03:44:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-10T03:44:00+00:00'
+[2025-08-10T03:45:05.450+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-10T03:45:05.486+0000] {base.py:84} INFO - Using connection ID 'v1' for task execution.
+[2025-08-10T03:45:05.554+0000] {helper.py:82} INFO - ✅ Inserted 5 records into Vertica, IDs 131 to 135
+[2025-08-10T03:45:05.557+0000] {crypto.py:82} WARNING - empty cryptography key - values will not be stored encrypted.
+[2025-08-10T03:45:05.563+0000] {python.py:237} INFO - Done. Returned value was: {'inserted': 5, 'from_id': 131, 'to_id': 135}
+[2025-08-10T03:45:05.563+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-10T03:45:05.574+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=dag4, task_id=task4, run_id=scheduled__2025-08-10T03:44:00+00:00, execution_date=20250810T034400, start_date=20250810T034505, end_date=20250810T034505
+[2025-08-10T03:45:05.614+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-08-10T03:45:05.622+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-08-10T03:45:05.623+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

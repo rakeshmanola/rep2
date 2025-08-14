@@ -1,0 +1,67 @@
+[2025-08-10T07:40:36.966+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-10T07:40:36.985+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dag5.task5 scheduled__2025-08-10T07:39:00+00:00 [queued]>
+[2025-08-10T07:40:36.989+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dag5.task5 scheduled__2025-08-10T07:39:00+00:00 [queued]>
+[2025-08-10T07:40:36.989+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-08-10T07:40:37.000+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): task5> on 2025-08-10 07:39:00+00:00
+[2025-08-10T07:40:37.007+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'dag5', 'task5', 'scheduled__2025-08-10T07:39:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/dag5/dag5.py', '--cfg-path', '/tmp/tmpj8elwo4d']
+[2025-08-10T07:40:37.009+0000] {standard_task_runner.py:91} INFO - Job 5: Subtask task5
+[2025-08-10T07:40:37.010+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=171) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-10T07:40:37.011+0000] {standard_task_runner.py:63} INFO - Started process 185 to run task
+[2025-08-10T07:40:37.042+0000] {task_command.py:426} INFO - Running <TaskInstance: dag5.task5 scheduled__2025-08-10T07:39:00+00:00 [running]> on host 86b6479e5c97
+[2025-08-10T07:40:37.094+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='dag5' AIRFLOW_CTX_TASK_ID='task5' AIRFLOW_CTX_EXECUTION_DATE='2025-08-10T07:39:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-10T07:39:00+00:00'
+[2025-08-10T07:40:37.095+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-10T07:40:37.108+0000] {base.py:84} INFO - Using connection ID 'sf1' for task execution.
+[2025-08-10T07:40:37.109+0000] {connection.py:370} INFO - Snowflake Connector for Python Version: 3.6.0, Python Version: 3.12.3, Platform: Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[2025-08-10T07:40:37.109+0000] {connection.py:1171} INFO - This connection is in OCSP Fail Open Mode. TLS Certificates would be checked for validity and revocation status. Any other Certificate Revocation related exceptions or OCSP Responder failures would be disregarded in favor of connectivity.
+[2025-08-10T07:40:38.563+0000] {cursor.py:1028} INFO - query: [USE DATABASE "DB1"]
+[2025-08-10T07:40:38.661+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:38.662+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-10T07:40:38.662+0000] {cursor.py:1028} INFO - query: [USE SCHEMA "PUBLIC"]
+[2025-08-10T07:40:38.752+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:38.752+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-10T07:40:38.753+0000] {cursor.py:1028} INFO - query: [CREATE TABLE IF NOT EXISTS table1 ( customer_id INTEGER, customer_name VARCHAR(1...]
+[2025-08-10T07:40:38.876+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:38.876+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-10T07:40:38.877+0000] {cursor.py:1028} INFO - query: [SELECT MAX(last_updated) FROM table1;]
+[2025-08-10T07:40:38.966+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:38.966+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-10T07:40:38.972+0000] {base.py:84} INFO - Using connection ID 'v1' for task execution.
+[2025-08-10T07:40:38.983+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:39.637+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:39.638+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:40.237+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:40.237+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:40.775+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:40.775+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:41.102+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:41.103+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:41.427+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:41.427+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:41.741+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:41.741+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:42.046+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:42.046+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:42.427+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:42.427+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:42.715+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:42.716+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:43.035+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:43.035+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:43.333+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:43.334+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:43.621+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:43.621+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:43.931+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:43.932+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:44.241+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:44.242+0000] {cursor.py:1028} INFO - query: [INSERT INTO table1 ( customer_id, customer_name, phone_number, email, sim_type, ...]
+[2025-08-10T07:40:44.543+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-10T07:40:44.543+0000] {connection.py:718} INFO - closed
+[2025-08-10T07:40:44.593+0000] {connection.py:724} INFO - No async queries seem to be running, deleting session
+[2025-08-10T07:40:44.648+0000] {logging_mixin.py:188} INFO - ✅ Loaded 15 new rows from Vertica to Snowflake
+[2025-08-10T07:40:44.649+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-08-10T07:40:44.649+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-10T07:40:44.654+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=dag5, task_id=task5, run_id=scheduled__2025-08-10T07:39:00+00:00, execution_date=20250810T073900, start_date=20250810T074036, end_date=20250810T074044
+[2025-08-10T07:40:44.680+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-08-10T07:40:44.689+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-08-10T07:40:44.690+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

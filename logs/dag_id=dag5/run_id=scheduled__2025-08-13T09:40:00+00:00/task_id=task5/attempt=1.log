@@ -1,0 +1,43 @@
+[2025-08-13T09:42:05.621+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-13T09:42:05.642+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dag5.task5 scheduled__2025-08-13T09:40:00+00:00 [queued]>
+[2025-08-13T09:42:05.647+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dag5.task5 scheduled__2025-08-13T09:40:00+00:00 [queued]>
+[2025-08-13T09:42:05.647+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-08-13T09:42:05.661+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): task5> on 2025-08-13 09:40:00+00:00
+[2025-08-13T09:42:05.669+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'dag5', 'task5', 'scheduled__2025-08-13T09:40:00+00:00', '--job-id', '33', '--raw', '--subdir', 'DAGS_FOLDER/dag5/dag5.py', '--cfg-path', '/tmp/tmpgk5ecytz']
+[2025-08-13T09:42:05.670+0000] {standard_task_runner.py:91} INFO - Job 33: Subtask task5
+[2025-08-13T09:42:05.673+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=7160) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-13T09:42:05.674+0000] {standard_task_runner.py:63} INFO - Started process 7173 to run task
+[2025-08-13T09:42:05.700+0000] {task_command.py:426} INFO - Running <TaskInstance: dag5.task5 scheduled__2025-08-13T09:40:00+00:00 [running]> on host f69627f4d03f
+[2025-08-13T09:42:05.766+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='dag5' AIRFLOW_CTX_TASK_ID='task5' AIRFLOW_CTX_EXECUTION_DATE='2025-08-13T09:40:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-13T09:40:00+00:00'
+[2025-08-13T09:42:05.767+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-13T09:42:05.779+0000] {base.py:84} INFO - Using connection ID 'v1' for task execution.
+[2025-08-13T09:42:05.812+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-08-13T09:42:05.813+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/dag5/helper/helper.py", line 68, in fun5
+    df['support_issue'] = df['support_issue'].fillna('no signal').astype(str).str.strip().lower().replace({'':'no signal', None:'no signal', 'n/a':'no signal'})
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/generic.py", line 6293, in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Series' object has no attribute 'lower'
+[2025-08-13T09:42:05.823+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=dag5, task_id=task5, run_id=scheduled__2025-08-13T09:40:00+00:00, execution_date=20250813T094000, start_date=20250813T094205, end_date=20250813T094205
+[2025-08-13T09:42:05.834+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 33 for task task5 ('Series' object has no attribute 'lower'; 7173)
+[2025-08-13T09:42:05.848+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-08-13T09:42:05.860+0000] {taskinstance.py:3498} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-08-13T09:42:05.869+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

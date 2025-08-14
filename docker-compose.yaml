@@ -1,0 +1,71 @@
+services:
+  airflow:
+    build: .
+    image: image101
+    container_name: c101
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./data:/opt/airflow/data
+      - ./schema:/opt/airflow/schema
+      - ./queries:/opt/airflow/queries
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+    restart: always
+    env_file:
+      - .env
+    depends_on:
+      postgres_c1:
+        condition: service_healthy
+    command: >
+      bash -c "
+        airflow db init &&
+        airflow connections create-default-connections &&
+        airflow connections add postgres_c1 --conn-uri 'postgresql+psycopg2://airflow:airflow@postgres_c1:5432/airflow' &&
+        airflow connections add sf1 --conn-type snowflake --conn-login USER1 --conn-password MyNewPassword987 --conn-host HVKJVEE-OG85425 --conn-schema PUBLIC --conn-extra '{\"database\": \"DB1\", \"warehouse\": \"W1\", \"role\": \"ACCOUNTADMIN\"}' &&
+        airflow connections add v1 --conn-uri 'generic://${VERTICA_USER}:${VERTICA_PASSWORD}@${VERTICA_HOST}:${VERTICA_PORT}/${VERTICA_DB}' &&
+        airflow users create --username ${AIRFLOW_ADMIN_USERNAME} --password ${AIRFLOW_ADMIN_PASSWORD} --firstname ${AIRFLOW_ADMIN_FIRSTNAME} --lastname ${AIRFLOW_ADMIN_LASTNAME} --role Admin --email ${AIRFLOW_ADMIN_EMAIL} &&
+        # airflow dags unpause dag3 &&
+        # airflow dags trigger dag3 &&
+        airflow scheduler &
+        exec airflow webserver
+      "
+
+  postgres_c1:
+    image: postgres:15
+    container_name: postgres_c1
+    restart: always
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    volumes:
+      - pg_data_c1:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  vertica_c1:
+    image: vertica/vertica-ce:latest
+    container_name: vertica_c1
+    restart: always
+    ports:
+      - "5433:5433"
+    env_file:
+      - .env
+    volumes:
+      - vertica_data:/data
+      - ./queries:/opt/airflow/queries
+
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/${VERTICA_PORT}'"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+volumes:
+  pg_data_c1:
+  vertica_data:

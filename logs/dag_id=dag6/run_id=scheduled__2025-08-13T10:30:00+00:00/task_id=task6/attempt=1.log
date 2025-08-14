@@ -1,0 +1,327 @@
+[2025-08-13T10:33:04.442+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-08-13T10:33:04.457+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: dag6.task6 scheduled__2025-08-13T10:30:00+00:00 [queued]>
+[2025-08-13T10:33:04.460+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: dag6.task6 scheduled__2025-08-13T10:30:00+00:00 [queued]>
+[2025-08-13T10:33:04.461+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-08-13T10:33:04.473+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): task6> on 2025-08-13 10:30:00+00:00
+[2025-08-13T10:33:04.484+0000] {standard_task_runner.py:90} INFO - Running: ['airflow', 'tasks', 'run', 'dag6', 'task6', 'scheduled__2025-08-13T10:30:00+00:00', '--job-id', '35', '--raw', '--subdir', 'DAGS_FOLDER/dag6/dag6.py', '--cfg-path', '/tmp/tmpf5ox8biy']
+[2025-08-13T10:33:04.486+0000] {standard_task_runner.py:91} INFO - Job 35: Subtask task6
+[2025-08-13T10:33:04.487+0000] {logging_mixin.py:188} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=10387) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-08-13T10:33:04.487+0000] {standard_task_runner.py:63} INFO - Started process 10401 to run task
+[2025-08-13T10:33:04.516+0000] {task_command.py:426} INFO - Running <TaskInstance: dag6.task6 scheduled__2025-08-13T10:30:00+00:00 [running]> on host f69627f4d03f
+[2025-08-13T10:33:04.572+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='dag6' AIRFLOW_CTX_TASK_ID='task6' AIRFLOW_CTX_EXECUTION_DATE='2025-08-13T10:30:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-08-13T10:30:00+00:00'
+[2025-08-13T10:33:04.573+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-08-13T10:33:04.586+0000] {base.py:84} INFO - Using connection ID 'sf1' for task execution.
+[2025-08-13T10:33:04.587+0000] {connection.py:370} INFO - Snowflake Connector for Python Version: 3.6.0, Python Version: 3.12.3, Platform: Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[2025-08-13T10:33:04.587+0000] {connection.py:1171} INFO - This connection is in OCSP Fail Open Mode. TLS Certificates would be checked for validity and revocation status. Any other Certificate Revocation related exceptions or OCSP Responder failures would be disregarded in favor of connectivity.
+[2025-08-13T10:33:05.112+0000] {cursor.py:1028} INFO - query: [USE DATABASE "DB1"]
+[2025-08-13T10:33:05.223+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:05.223+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-13T10:33:05.224+0000] {cursor.py:1028} INFO - query: [USE SCHEMA "PUBLIC"]
+[2025-08-13T10:33:05.366+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:05.366+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-13T10:33:05.367+0000] {cursor.py:1028} INFO - query: [CREATE TABLE IF NOT EXISTS table2 ( id VARCHAR(255), name VARCHAR(255), contact ...]
+[2025-08-13T10:33:05.468+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:05.468+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-13T10:33:05.468+0000] {cursor.py:1028} INFO - query: [SELECT MAX(last_updated) FROM table2;]
+[2025-08-13T10:33:05.626+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:05.626+0000] {cursor.py:1205} INFO - Number of results in first chunk: 1
+[2025-08-13T10:33:05.629+0000] {base.py:84} INFO - Using connection ID 'v1' for task execution.
+[2025-08-13T10:33:05.647+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1000' AS id, 'nattaya chansiri' AS n...]
+[2025-08-13T10:33:06.138+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:06.138+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1001' AS id, 'kanchana phromma' AS n...]
+[2025-08-13T10:33:06.583+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:06.584+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1002' AS id, 'kittipong rattanapong'...]
+[2025-08-13T10:33:07.053+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:07.053+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1003' AS id, 'panida chaiyasit' AS n...]
+[2025-08-13T10:33:07.488+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:07.488+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1004' AS id, 'araya wongchai' AS nam...]
+[2025-08-13T10:33:07.934+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:07.934+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1005' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:08.415+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:08.416+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1006' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:08.833+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:08.834+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1007' AS id, 'anurak sittichai' AS n...]
+[2025-08-13T10:33:09.233+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:09.233+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1008' AS id, 'ratchanee saelim' AS n...]
+[2025-08-13T10:33:09.700+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:09.701+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1009' AS id, 'somchai wongsuwan' AS ...]
+[2025-08-13T10:33:10.122+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:10.122+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1010' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:10.540+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:10.541+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1011' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:10.985+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:10.986+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1012' AS id, 'supansa rattanakul' AS...]
+[2025-08-13T10:33:11.386+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:11.386+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1013' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:11.795+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:11.796+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1014' AS id, 'patcharaporn meesuk' A...]
+[2025-08-13T10:33:12.261+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:12.261+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1015' AS id, 'pongsakorn thongchai' ...]
+[2025-08-13T10:33:12.686+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:12.687+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1016' AS id, 'no name' AS name, '123...]
+[2025-08-13T10:33:13.134+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:13.134+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1017' AS id, 'kanchana phromma' AS n...]
+[2025-08-13T10:33:13.610+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:13.612+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1018' AS id, 'no name' AS name, '660...]
+[2025-08-13T10:33:14.018+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:14.018+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1019' AS id, 'thanakorn suksawat' AS...]
+[2025-08-13T10:33:14.431+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:14.431+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1020' AS id, 'apisit phanich' AS nam...]
+[2025-08-13T10:33:14.844+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:14.845+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1021' AS id, 'anurak sittichai' AS n...]
+[2025-08-13T10:33:15.259+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:15.260+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1022' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:15.657+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:15.658+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1023' AS id, 'apisit phanich' AS nam...]
+[2025-08-13T10:33:16.122+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:16.122+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1024' AS id, 'kittipong rattanapong'...]
+[2025-08-13T10:33:16.556+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:16.557+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1025' AS id, 'panida chaiyasit' AS n...]
+[2025-08-13T10:33:16.960+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:16.961+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1026' AS id, 'thanakorn suksawat' AS...]
+[2025-08-13T10:33:17.437+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:17.437+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1027' AS id, 'patcharaporn meesuk' A...]
+[2025-08-13T10:33:17.904+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:17.904+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1028' AS id, 'supansa rattanakul' AS...]
+[2025-08-13T10:33:18.374+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:18.375+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1029' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:18.846+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:18.846+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1030' AS id, 'somchai wongsuwan' AS ...]
+[2025-08-13T10:33:19.324+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:19.324+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1031' AS id, 'apisit phanich' AS nam...]
+[2025-08-13T10:33:19.785+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:19.786+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1032' AS id, 'araya wongchai' AS nam...]
+[2025-08-13T10:33:20.305+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:20.305+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1033' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:20.758+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:20.758+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1034' AS id, 'thipnapa suksan' AS na...]
+[2025-08-13T10:33:21.238+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:21.239+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1035' AS id, 'nattapong sittichai' A...]
+[2025-08-13T10:33:21.737+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:21.738+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '966' AS id, 'suriya khamdee' AS name...]
+[2025-08-13T10:33:22.208+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:22.208+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '967' AS id, 'somchai wongsuwan' AS n...]
+[2025-08-13T10:33:22.863+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:22.863+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '968' AS id, 'jintana boonyawat' AS n...]
+[2025-08-13T10:33:23.292+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:23.293+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '969' AS id, 'supansa rattanakul' AS ...]
+[2025-08-13T10:33:23.699+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:23.700+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '970' AS id, 'thanakorn suksawat' AS ...]
+[2025-08-13T10:33:24.121+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:24.121+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '971' AS id, 'somchai wongsuwan' AS n...]
+[2025-08-13T10:33:24.540+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:24.540+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '972' AS id, 'no name' AS name, '6603...]
+[2025-08-13T10:33:25.389+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:25.390+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '973' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:33:25.819+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:25.819+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '974' AS id, 'thipnapa suksan' AS nam...]
+[2025-08-13T10:33:26.253+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:26.254+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '975' AS id, 'apisit phanich' AS name...]
+[2025-08-13T10:33:26.736+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:26.737+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '976' AS id, 'panida chaiyasit' AS na...]
+[2025-08-13T10:33:27.366+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:27.366+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '977' AS id, 'ratchanee saelim' AS na...]
+[2025-08-13T10:33:27.856+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:27.857+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '978' AS id, 'no name' AS name, '1234...]
+[2025-08-13T10:33:28.275+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:28.275+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '979' AS id, 'araya wongchai' AS name...]
+[2025-08-13T10:33:28.764+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:28.764+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '980' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:33:29.286+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:29.286+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '981' AS id, 'nattapong sittichai' AS...]
+[2025-08-13T10:33:29.724+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:29.725+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '982' AS id, 'patcharaporn meesuk' AS...]
+[2025-08-13T10:33:30.139+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:30.140+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '983' AS id, 'panida chaiyasit' AS na...]
+[2025-08-13T10:33:30.628+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:30.629+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '984' AS id, 'kittipong rattanapong' ...]
+[2025-08-13T10:33:31.132+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:31.133+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '985' AS id, 'araya wongchai' AS name...]
+[2025-08-13T10:33:31.527+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:31.527+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '986' AS id, 'panida chaiyasit' AS na...]
+[2025-08-13T10:33:31.998+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:31.999+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '987' AS id, 'thanakorn suksawat' AS ...]
+[2025-08-13T10:33:32.419+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:32.420+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '988' AS id, 'kittipong rattanapong' ...]
+[2025-08-13T10:33:33.093+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:33.093+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '989' AS id, 'patcharaporn meesuk' AS...]
+[2025-08-13T10:33:33.568+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:33.568+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '990' AS id, 'anurak sittichai' AS na...]
+[2025-08-13T10:33:34.050+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:34.051+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '991' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:33:34.454+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:34.454+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '992' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:33:34.924+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:34.925+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '993' AS id, 'apisit phanich' AS name...]
+[2025-08-13T10:33:35.377+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:35.377+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '994' AS id, 'somchai wongsuwan' AS n...]
+[2025-08-13T10:33:35.851+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:35.851+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '995' AS id, 'nattaya chansiri' AS na...]
+[2025-08-13T10:33:36.361+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:36.361+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '996' AS id, 'ratchanee saelim' AS na...]
+[2025-08-13T10:33:36.803+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:36.803+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '997' AS id, 'suriya khamdee' AS name...]
+[2025-08-13T10:33:37.246+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:37.247+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '998' AS id, 'pongsakorn thongchai' A...]
+[2025-08-13T10:33:37.782+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:37.782+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '999' AS id, 'prasert chaiyaphum' AS ...]
+[2025-08-13T10:33:38.226+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:38.226+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1000' AS id, 'nattaya chansiri' AS n...]
+[2025-08-13T10:33:38.635+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:38.635+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1001' AS id, 'kanchana phromma' AS n...]
+[2025-08-13T10:33:39.072+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:39.073+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1002' AS id, 'kittipong rattanapong'...]
+[2025-08-13T10:33:39.493+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:39.494+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1003' AS id, 'panida chaiyasit' AS n...]
+[2025-08-13T10:33:39.964+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:39.965+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1004' AS id, 'araya wongchai' AS nam...]
+[2025-08-13T10:33:40.365+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:40.366+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1005' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:40.971+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:40.971+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1006' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:41.407+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:41.407+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1007' AS id, 'anurak sittichai' AS n...]
+[2025-08-13T10:33:41.858+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:41.859+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1008' AS id, 'ratchanee saelim' AS n...]
+[2025-08-13T10:33:42.294+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:42.295+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1009' AS id, 'somchai wongsuwan' AS ...]
+[2025-08-13T10:33:42.739+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:42.740+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1010' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:43.209+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:43.210+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1011' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:43.622+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:43.622+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1012' AS id, 'supansa rattanakul' AS...]
+[2025-08-13T10:33:44.027+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:44.028+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1013' AS id, 'siriporn kittisak' AS ...]
+[2025-08-13T10:33:44.463+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:44.463+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1014' AS id, 'patcharaporn meesuk' A...]
+[2025-08-13T10:33:44.874+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:44.874+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1015' AS id, 'pongsakorn thongchai' ...]
+[2025-08-13T10:33:45.274+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:45.274+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1016' AS id, 'no name' AS name, '123...]
+[2025-08-13T10:33:46.119+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:46.120+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1017' AS id, 'kanchana phromma' AS n...]
+[2025-08-13T10:33:46.566+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:46.567+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1018' AS id, 'no name' AS name, '660...]
+[2025-08-13T10:33:46.970+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:46.970+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1019' AS id, 'thanakorn suksawat' AS...]
+[2025-08-13T10:33:47.422+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:47.422+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1020' AS id, 'apisit phanich' AS nam...]
+[2025-08-13T10:33:47.841+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:47.841+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1021' AS id, 'anurak sittichai' AS n...]
+[2025-08-13T10:33:48.310+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:48.310+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1022' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:49.298+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:49.299+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1023' AS id, 'apisit phanich' AS nam...]
+[2025-08-13T10:33:49.710+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:49.710+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1024' AS id, 'kittipong rattanapong'...]
+[2025-08-13T10:33:50.122+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:50.178+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1025' AS id, 'panida chaiyasit' AS n...]
+[2025-08-13T10:33:50.601+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:50.601+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1026' AS id, 'thanakorn suksawat' AS...]
+[2025-08-13T10:33:51.036+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:51.037+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1027' AS id, 'patcharaporn meesuk' A...]
+[2025-08-13T10:33:51.791+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:51.791+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1028' AS id, 'supansa rattanakul' AS...]
+[2025-08-13T10:33:52.198+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:52.199+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1029' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:52.619+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:52.620+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1030' AS id, 'somchai wongsuwan' AS ...]
+[2025-08-13T10:33:53.055+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:53.055+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1031' AS id, 'apisit phanich' AS nam...]
+[2025-08-13T10:33:53.496+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:53.497+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1032' AS id, 'araya wongchai' AS nam...]
+[2025-08-13T10:33:53.903+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:53.904+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1033' AS id, 'chatchai yodkaew' AS n...]
+[2025-08-13T10:33:54.334+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:54.335+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1034' AS id, 'thipnapa suksan' AS na...]
+[2025-08-13T10:33:54.809+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:54.809+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1035' AS id, 'nattapong sittichai' A...]
+[2025-08-13T10:33:55.224+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:55.224+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1036' AS id, 'suriya khamdee' AS nam...]
+[2025-08-13T10:33:55.723+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:55.724+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1037' AS id, 'ratchanee saelim' AS n...]
+[2025-08-13T10:33:56.197+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:56.198+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1038' AS id, 'no name' AS name, '666...]
+[2025-08-13T10:33:56.690+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:56.690+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1039' AS id, 'anurak sittichai' AS n...]
+[2025-08-13T10:33:57.146+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:57.146+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1040' AS id, 'pongsakorn thongchai' ...]
+[2025-08-13T10:33:57.638+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:57.638+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1041' AS id, 'supansa rattanakul' AS...]
+[2025-08-13T10:33:58.080+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:58.080+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1042' AS id, 'suriya khamdee' AS nam...]
+[2025-08-13T10:33:58.556+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:58.557+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1043' AS id, 'anurak sittichai' AS n...]
+[2025-08-13T10:33:59.049+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:59.050+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1044' AS id, 'patcharaporn meesuk' A...]
+[2025-08-13T10:33:59.793+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:33:59.793+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '1045' AS id, 'suriya khamdee' AS nam...]
+[2025-08-13T10:34:00.262+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:00.263+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '966' AS id, 'suriya khamdee' AS name...]
+[2025-08-13T10:34:01.250+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:01.251+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '967' AS id, 'somchai wongsuwan' AS n...]
+[2025-08-13T10:34:01.667+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:01.667+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '968' AS id, 'jintana boonyawat' AS n...]
+[2025-08-13T10:34:02.115+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:02.116+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '969' AS id, 'supansa rattanakul' AS ...]
+[2025-08-13T10:34:02.578+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:02.579+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '970' AS id, 'thanakorn suksawat' AS ...]
+[2025-08-13T10:34:03.014+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:03.014+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '971' AS id, 'somchai wongsuwan' AS n...]
+[2025-08-13T10:34:03.487+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:03.487+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '972' AS id, 'no name' AS name, '6603...]
+[2025-08-13T10:34:03.921+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:03.921+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '973' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:34:04.337+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:04.337+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '974' AS id, 'thipnapa suksan' AS nam...]
+[2025-08-13T10:34:05.090+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:05.090+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '975' AS id, 'apisit phanich' AS name...]
+[2025-08-13T10:34:05.527+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:05.528+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '976' AS id, 'panida chaiyasit' AS na...]
+[2025-08-13T10:34:05.938+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:05.939+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '977' AS id, 'ratchanee saelim' AS na...]
+[2025-08-13T10:34:06.419+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:06.420+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '978' AS id, 'no name' AS name, '1234...]
+[2025-08-13T10:34:06.822+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:06.822+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '979' AS id, 'araya wongchai' AS name...]
+[2025-08-13T10:34:07.278+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:07.278+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '980' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:34:07.735+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:07.735+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '981' AS id, 'nattapong sittichai' AS...]
+[2025-08-13T10:34:08.183+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:08.183+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '982' AS id, 'patcharaporn meesuk' AS...]
+[2025-08-13T10:34:08.570+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:08.571+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '983' AS id, 'panida chaiyasit' AS na...]
+[2025-08-13T10:34:09.611+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:09.611+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '984' AS id, 'kittipong rattanapong' ...]
+[2025-08-13T10:34:10.032+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:10.033+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '985' AS id, 'araya wongchai' AS name...]
+[2025-08-13T10:34:10.428+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:10.430+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '986' AS id, 'panida chaiyasit' AS na...]
+[2025-08-13T10:34:10.869+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:10.870+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '987' AS id, 'thanakorn suksawat' AS ...]
+[2025-08-13T10:34:11.374+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:11.376+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '988' AS id, 'kittipong rattanapong' ...]
+[2025-08-13T10:34:11.843+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:11.844+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '989' AS id, 'patcharaporn meesuk' AS...]
+[2025-08-13T10:34:12.370+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:12.371+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '990' AS id, 'anurak sittichai' AS na...]
+[2025-08-13T10:34:12.846+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:12.847+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '991' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:34:13.286+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:13.287+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '992' AS id, 'siriporn kittisak' AS n...]
+[2025-08-13T10:34:13.746+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:13.747+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '993' AS id, 'apisit phanich' AS name...]
+[2025-08-13T10:34:14.195+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:14.195+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '994' AS id, 'somchai wongsuwan' AS n...]
+[2025-08-13T10:34:14.607+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:14.608+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '995' AS id, 'nattaya chansiri' AS na...]
+[2025-08-13T10:34:15.050+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:15.050+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '996' AS id, 'ratchanee saelim' AS na...]
+[2025-08-13T10:34:15.755+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:15.755+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '997' AS id, 'suriya khamdee' AS name...]
+[2025-08-13T10:34:16.192+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:16.192+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '998' AS id, 'pongsakorn thongchai' A...]
+[2025-08-13T10:34:16.646+0000] {cursor.py:1041} INFO - query execution done
+[2025-08-13T10:34:16.646+0000] {cursor.py:1028} INFO - query: [MERGE INTO table2 AS target USING ( SELECT '999' AS id, 'prasert chaiyaphum' AS ...]
